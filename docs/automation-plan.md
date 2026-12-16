@@ -1,0 +1,5 @@
+- **Instant Lead Capture:** Connect the website form to GoHighLevel through a secure webhook or backend integration. Create or update the contact, create a pipeline opportunity, and notify the owner.
+- **Instant SMS and Email:** Send a personalised quote request confirmation, estimated price range, and consultation booking link, subject to appropriate consent.
+- **Follow-Up and Missed-Call Text-Back:** Trigger missed-call SMS responses through a connected business phone number. Follow up with unresponsive leads and stop when they reply, book, or opt out.
+- **Google Review Automation:** Trigger a review request after a completed project, with an appropriate reminder.
+- **Owner KPI Dashboard:** Track leads, lead sources, response times, appointments, conversion rates, pipeline value, and closed sales.

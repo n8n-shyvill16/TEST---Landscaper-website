@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Thank You | Mitch's Gardening &amp; Softscapes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="thank-you-page">
+  <main class="thank-you-wrap">
+    <div class="thank-card">
+      <a class="brand" href="index.html"><span class="brand-mark">M</span><span><strong>Mitch’s</strong><small>Gardening &amp; Softscapes</small></span></a>
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <p class="eyebrow" id="thanks-eyebrow">Submission status</p>
+      <h1 id="thanks-title">Checking your submission…</h1>
+      <p id="thanks-copy">Please wait while the confirmed demo response is checked.</p>
+      <a class="button button-green" href="index.html">Return to Homepage</a>
+      <p class="thank-disclaimer">Unofficial website redesign created for a technical assessment. This demonstration is not affiliated with or operated by the featured business.</p>
+    </div>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const savedSubmissionId = sessionStorage.getItem("quote-submitted");
+    const success = params.get("saved") === "1" && Boolean(savedSubmissionId);
+    const demo = params.get("demo") === "1";
+    if (success) sessionStorage.removeItem("quote-submitted");
+    if (success) {
+      document.getElementById("thanks-eyebrow").textContent = "Quote request received";
+      document.getElementById("thanks-title").textContent = "Thank you for your quote request";
+      document.getElementById("thanks-copy").textContent = "Your request was confirmed by the connected backend. The business will use your preferred contact method to follow up. Consultation dates and times remain requests until confirmed.";
+    } else if (demo) {
+      document.getElementById("thanks-eyebrow").textContent = "Demo submission";
+      document.getElementById("thanks-title").textContent = "Demo submission complete";
+      document.getElementById("thanks-copy").textContent = "This submission was simulated only. No lead was sent to Mitch’s Gardening & Softscapes and no record was saved.";
+    } else {
+      document.getElementById("thanks-title").textContent = "Submission not confirmed";
+      document.getElementById("thanks-copy").textContent = "We could not confirm that a record was saved. Please do not assume this request was received.";
+    }
+  </script>
+</body>
+</html>
