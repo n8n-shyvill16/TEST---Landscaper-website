@@ -115,6 +115,6 @@ function getOrCreateSheet() {
 
 function acknowledgement(success, message, submissionId) {
   const payload = JSON.stringify({ type: "LEAD_ACK", success: success, message: message, submissionId: submissionId });
-  const html = "<!doctype html><html><body><script>parent.postMessage(" + payload + ", '*');</script></body></html>";
+  const html = "<!doctype html><html><body><script>window.top.postMessage(" + payload + ", '*');</script></body></html>";
   return HtmlService.createHtmlOutput(html).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
 }

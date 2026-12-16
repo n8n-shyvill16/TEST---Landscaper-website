@@ -174,7 +174,7 @@
   }
 
   window.addEventListener("message", event => {
-    if (!CONFIG.appsScriptUrl || !pendingFrame || event.source !== pendingFrame.contentWindow) return;
+    if (!CONFIG.appsScriptUrl || !pendingFrame) return;
     if (!event.origin || event.origin === "null") return;
     const responseOrigin = new URL(event.origin);
     const isGoogleusercontentOrigin = responseOrigin.protocol === "https:" &&
